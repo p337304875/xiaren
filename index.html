@@ -48,6 +48,52 @@
             font-size: 1.3rem;
             margin-bottom: 8px;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-icon {
+            margin-left: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s ease;
+        }
+        
+        .search-icon:hover {
+            transform: scale(1.2);
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .small-box {
+            width: 200px;
+            height: 25px;
+            border: 1px solid #ccc;
+            margin-right: 5px;
+            border-radius: 10px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 8px;
+            position: relative;
+        }
+        
+        .placeholder-text {
+            color: #999;
+            font-size: 0.75rem;
+            opacity: 0.6;
+            flex-grow: 1;
+        }
+        
+        .search-icon {
+            margin-left: auto;
         }
         
         .subtitle {
@@ -175,17 +221,30 @@
             border: 1px solid rgba(0,0,0,0.05);
         }
     </style>
+    <script>
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?b43afd480888febc73ce9877912dd9d2";
+          var s = document.getElementsByTagName("script")[0]; 
+          s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>资源导航站</h1>
+            <div class="search-container" onclick="window.open('https://yandex.com', '_blank')">
+                <div class="small-box">
+                    <span class="placeholder-text">...</span>
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            <h1>资源站</h1>
             <p class="subtitle">本站由AI收集自网络，仅供学习参考</p>
         </header>
         
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="搜索应用或资源..." autocomplete="off">
-        </div>
+        
         
         <div class="categories" id="categoriesList">
             <!-- 分类将通过JavaScript动态生成 -->
@@ -206,36 +265,218 @@
             { name: "影视", url: "#tv" },
             { name: "动漫", url: "#anime" },
             { name: "漫画", url: "#comic" },
-            { name: "软件", url: "#tools" },
-            { name: "游戏", url: "#games" },
-            { name: "小说", url: "#novel" },
-            
+            // { name: "软件", url: "#tools" },
+            // { name: "游戏", url: "#games" },
+            { name: "小说", url: "#novel" }
         ];
-
-        const apps = [
-            { name: "影视仓", desc: "APP手机电视通用", url: "https://pan.xunlei.com/s/VObuMWnTCvio-U_cXN5xgJCQA1?pwd=98ec", category: "软件" },
-            { name: "不念余响", desc: "沙雕动画", url: "https://uhptge30c3.feishu.cn/drive/folder/ECJNfUVMQl4oiGdKqZKcwkJ3nPh", category: "影视" },
-            { name: "看剧网站2", desc: "热播剧短剧动漫", url: "https://t.wosososo.com/", category: "影视" },
-            { name: "水龙吟", desc: "在线看", url: "https://www.tv8765.com/play/70873-1-1.html", category: "影视" },
-            { name: "医统大明", desc: "沙雕动画", url: "https://uhptge30c3.feishu.cn/drive/folder/MBvnfCLnmle1C7dRreucSiCVnJf", category: "影视" },
-            { name: "天地剑心", desc: "在线看", url: "https://ucupfox.com/movie/index120732.html", category: "影视" },
-            { name: "TVBox", desc: "APP手机电视通用", url: "https://pan.xunlei.com/s/VObuMWnTCvio-U_cXN5xgJCQA1?pwd=98ec", category: "软件" },
-            { name: "人人视频", desc: "APP手机版", url: "https://pan.xunlei.com/s/VObuMWnTCvio-U_cXN5xgJCQA1?pwd=98ec", category: "软件" },
-            { name: "游戏合集", desc: "手机电脑单机游戏", url: "https://pan.xunlei.com/s/VOd7W3tTRzNzBuNq7ZJFPgO3A1?pwd=mc65#", category: "游戏" },
-            { name: "看剧网站1", desc: "热播剧短剧动漫", url: "https://www.tv8765.com/", category: "影视" },
-            { name: "动漫网站1", desc: "国产欧美日本", url: "https://www.yhdm111.cc/", category: "动漫" },
-            { name: "漫画网站1", desc: "韩漫日漫", url: "https://www.ycymh.com/", category: "漫画" },
-            { name: "漫画网站2", desc: "国漫", url: "https://www.guomanwang.com/", category: "漫画" },
-            { name: "漫画网站3", desc: "国漫韩漫日漫", url: "https://www.amap.com/", category: "漫画" },
-            { name: "小说在线搜索", desc: "长篇短篇", url: "http://m.soduzw.com/", category: "小说" },
-            { name: "AI抠图", desc: "电脑本地AI抠图", url: "https://pan.xunlei.com/s/VOd7ZDbIMyxUAk_jY1j3F6w2A1?pwd=ax64#", category: "软件" },
-            { name: "看片工具合集", desc: "追剧动漫漫画软件合集", url: "https://pan.xunlei.com/s/VOd7_-EesTOhqcUpQXUvye6dA1?pwd=a9j4#", category: "软件" },
-            { name: "AI变声器", desc: "手机平板电脑", url: "https://pan.xunlei.com/s/VObuK42Bl-jZHH1FBHfeQirTA1?pwd=2e6r#", category: "软件" }
+        
+        // 热门应用
+        const featuredApps = (() => {
+            return [
+                {
+                    name: "小城大事",
+                    desc: "热播剧",
+                    url: "https://www.fzmmx.com/album/xiaochengdashi-1-1.html"
+                },
+                {
+                    name: "轧戏",
+                    desc: "热播剧",
+                    url: "http://www.hemayy.com/html/468530.html"
+                },
+                {
+                    name: "秋雪漫过的冬天",
+                    desc: "热播剧",
+                    url: "https://www.hemayy.com/html/468695.html"
+                },
+                {
+                    name: "春日狂热",
+                    desc: "热播剧",
+                    url: "https://m.wosososo.com/vod/197352.html"
+                },
+                {
+                    name: "剑来第二季",
+                    desc: "热播剧",
+                    url: "https://www.hemayy.com/html/465132.html"
+                },
+                {
+                    name: "老街赵凤声",
+                    desc: "热播剧",
+                    url: "https://www.hemayy.com/html/466743.html"
+                },
+                {
+                    name: "玉茗茶骨",
+                    desc: "热播剧",
+                    url: "https://www.hemayy.com/html/465731.html"
+                },
+                {
+                    name: "荣华令",
+                    desc: "热播剧",
+                    url: "https://www.hemayy.com/html/467338.html"
+                },
+                {
+                    name: "我在末世开超市，S级诡异抢着来上班",
+                    desc: "热播剧",
+                    url: "https://t.douxx1.com/vsliupy/222083-1-1.html"
+                }
+            ];
+        })();
+        
+        // 影视类应用
+        const videoApps = (() => {
+            return [
+                {
+                    name: "看剧网站1",
+                    desc: "热播剧短剧动漫",
+                    url: "https://www.hemayy.com/"
+                },
+                {
+                    name: "看剧网站2",
+                    desc: "在线看",
+                    url: "https://m.wosososo.com/"
+                },
+                {
+                    name: "看剧网站3",
+                    desc: "热播剧短剧动漫",
+                    url: "http://yijiexiaomin.com/zixun/2.html"
+                },
+                {
+                    name: "看剧网站4",
+                    desc: "在线看",
+                    url: "http://bbs.0910jzw.com/"
+                }
+            ];
+        })();
+        
+        // 动漫类应用
+        const animeApps = (() => {
+            return [
+                {
+                    name: "动漫网站1",
+                    desc: "国产欧美日本",
+                    url: "https://www.lmm50.com/"
+                },
+                {
+                    name: "动漫网站2",
+                    desc: "国产欧美日本",
+                    url: "https://iknice.com/"
+                },
+                {
+                    name: "动漫网站3",
+                    desc: "国产欧美日本",
+                    url: "https://www.yinghua14.com/"
+                }
+            ];
+        })();
+        
+        // 漫画类应用
+        const comicApps = (() => {
+            return [
+                {
+                    name: "漫画网站1",
+                    desc: "韩漫日漫",
+                    url: "https://cn.baozimhcn.com/"
+                },
+                {
+                    name: "漫画网站2",
+                    desc: "国漫",
+                    url: "https://n.telltome.net/"
+                },
+            ];
+        })();
+        
+        // 小说类应用
+        const novelApps = (() => {
+            return [
+                {
+                    name: "小说在线搜索",
+                    desc: "长篇短篇",
+                    url: "http://m.soduzw.com/"
+                }
+            ];
+        })();
+        
+        // 软件类应用
+        const softwareApps = (() => {
+            return [
+                {
+                    name: "影视仓",
+                    desc: "APP手机电视通用",
+                    url: "https://pan.xunlei.com/s/VObuMWnTCvio-U_cXN5xgJCQA1?pwd=98ec"
+                },
+                {
+                    name: "TVBox",
+                    desc: "APP手机电视通用",
+                    url: "https://pan.xunlei.com/s/VObuMWnTCvio-U_cXN5xgJCQA1?pwd=98ec"
+                },
+                {
+                    name: "人人视频",
+                    desc: "APP手机版",
+                    url: "https://pan.xunlei.com/s/VObuMWnTCvio-U_cXN5xgJCQA1?pwd=98ec"
+                },
+                {
+                    name: "看片工具合集",
+                    desc: "追剧动漫漫画软件合集",
+                    url: "https://pan.xunlei.com/s/VOd7_-EesTOhqcUpQXUvye6dA1?pwd=a9j4#"
+                },
+                {
+                    name: "AI抠图",
+                    desc: "电脑本地AI抠图",
+                    url: "https://pan.xunlei.com/s/VOd7ZDbIMyxUAk_jY1j3F6w2A1?pwd=ax64#"
+                },
+                {
+                    name: "AI变声器",
+                    desc: "手机平板电脑",
+                    url: "https://pan.xunlei.com/s/VObuK42Bl-jZHH1FBHfeQirTA1?pwd=2e6r#"
+                }
+            ];
+        })();
+        
+        // 游戏类应用
+        const gameApps = (() => {
+            return [
+                {
+                    name: "游戏合集",
+                    desc: "手机电脑单机游戏",
+                    url: "https://pan.xunlei.com/s/VOd7W3tTRzNzBuNq7ZJFPgO3A1?pwd=mc65#"
+                }
+            ];
+        })();
+        
+        // 合并所有非热门应用
+        const allNonFeaturedApps = [
+            ...videoApps,
+            ...animeApps,
+            ...comicApps,
+            ...novelApps,
+            ...softwareApps,
+            ...gameApps
         ];
+        
+        // 获取指定分类的应用
+        const getAppsWithCategory = (category) => {
+            switch(category) {
+                case '影视':
+                    return videoApps;
+                case '动漫':
+                    return animeApps;
+                case '漫画':
+                    return comicApps;
+                case '小说':
+                    return novelApps;
+                case '软件':
+                    return softwareApps;
+                case '游戏':
+                    return gameApps;
+                default:
+                    return [];
+            }
+        };
+        
+        // 所有应用（仅非热门应用）
+        const apps = allNonFeaturedApps;
         
         const categoriesList = document.getElementById('categoriesList');
         const appsGrid = document.getElementById('appsGrid');
-        const searchInput = document.getElementById('searchInput');
         
         // 渲染分类
         function renderCategories() {
@@ -269,13 +510,11 @@
         // 按分类筛选应用
         function filterAppsByCategory(categoryName) {
             if (categoryName === '热门') {
-                renderApps();
+                renderApps(featuredApps);
                 return;
             }
             
-            const filteredApps = apps.filter(app => 
-                app.category === categoryName
-            );
+            const filteredApps = getAppsWithCategory(categoryName);
             
             renderApps(filteredApps);
         }
@@ -311,26 +550,11 @@
             });
         }
         
-        // 搜索功能
-        searchInput.addEventListener('input', function() {
-            const searchTerm = this.value.toLowerCase().trim();
-            
-            if (!searchTerm) {
-                renderApps();
-                return;
-            }
-            
-            const filteredApps = apps.filter(app => 
-                app.name.toLowerCase().includes(searchTerm) || 
-                app.desc.toLowerCase().includes(searchTerm)
-            );
-            
-            renderApps(filteredApps);
-        });
+
         
         // 初始化
         renderCategories();
-        renderApps();
+        renderApps(featuredApps);
     </script>
 </body>
 </html>
